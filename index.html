@@ -1,1 +1,75 @@
 
+
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MG AI STUDIO</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090b16;color:white;font-family:Arial}
+header{padding:24px;background:#151a30}
+.logo{font-size:26px;color:#a78bfa;font-weight:bold}
+main{padding:16px;max-width:850px;margin:auto}
+.card,.tool{background:#171d35;border:1px solid #343c61;border-radius:14px;padding:16px;margin:12px 0}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tool{margin:0}
+.tool b{display:block;margin:10px 0}
+input{width:100%;padding:13px;margin:10px 0;background:#090b16;color:white;border:1px solid #555;border-radius:8px}
+button{background:#7957e8;color:white;border:0;padding:13px;border-radius:8px}
+video{width:100%;margin-top:12px}
+small{color:#aaa}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">✦ MG AI STUDIO</div>
+<p>ALL IN ONE AI CREATIVE STUDIO</p>
+</header>
+<main>
+<h2>Welcome to MG AI Studio 👋</h2>
+<section class="card">
+<h3>📤 Upload Video</h3>
+<input type="file" id="file" accept="video/*">
+<video id="preview" controls hidden></video>
+</section>
+<section class="card">
+<h3>🔗 Import Video Link</h3>
+<input id="link" placeholder="Paste video URL">
+<button onclick="checkLink()">Import Link</button>
+<p id="message"></p>
+</section>
+<h2>🚀 AI Tools</h2>
+<div class="tools">
+<div class="tool">🎬<b>AI Video Generator</b><small>Create AI videos</small></div>
+<div class="tool">🖼️<b>AI Image Generator</b><small>Create AI images</small></div>
+<div class="tool">👤<b>Character Replace</b><small>Change characters</small></div>
+<div class="tool">🎙️<b>AI Voice</b><small>Generate voices</small></div>
+<div class="tool">✂️<b>AI Video Editor</b><small>Edit videos</small></div>
+<div class="tool">💬<b>Auto Subtitle</b><small>Create subtitles</small></div>
+<div class="tool">✨<b>Video Enhancer</b><small>Improve quality</small></div>
+<div class="tool">🎞️<b>Movie Recap</b><small>Create stories</small></div>
+<div class="tool">🎨<b>Thumbnail Maker</b><small>Create thumbnails</small></div>
+<div class="tool">🪄<b>Background Remover</b><small>Remove backgrounds</small></div>
+</div>
+</main>
+<script>
+document.getElementById('file').onchange=function(){
+if(this.files[0]){
+let v=document.getElementById('preview');
+v.src=URL.createObjectURL(this.files[0]);
+v.hidden=false;
+}};
+function checkLink(){
+let u=document.getElementById('link').value;
+try{
+let p=new URL(u);
+if(!['http:','https:'].includes(p.protocol))throw Error();
+document.getElementById('message').textContent='Link received. Backend integration required.';
+}catch(e){
+document.getElementById('message').textContent='Invalid video link';
+}}
+</script>
+</body>
+</html>
